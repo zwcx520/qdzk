@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>前端图标字体资源库 · 浪漫唯美下载站</title>
+<style>
+  :root{
+    --pink:#ff9ec4; --rose:#ff6b9d; --purple:#a78bfa; --blue:#8ec5ff;
+    --ink:#3a2b3d; --soft:#fff5fb; --glow:rgba(255,158,196,.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Open Sans","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:linear-gradient(135deg,#ffeef8 0%,#f3e8ff 45%,#e6f0ff 100%);
+    background-attachment:fixed; overflow-x:hidden;
+  }
+  /* 漂浮光斑 */
+  .blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.5;z-index:0;animation:float 14s ease-in-out infinite}
+  .b1{width:380px;height:380px;background:var(--pink);top:-80px;left:-60px}
+  .b2{width:300px;height:300px;background:var(--purple);bottom:10%;right:-40px;animation-delay:-5s}
+  .b3{width:260px;height:260px;background:var(--blue);top:40%;left:60%;animation-delay:-9s}
+  @keyframes float{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-30px) translateX(20px)}}
+
+  /* 导航 */
+  nav{
+    position:sticky;top:0;z-index:10;
+    backdrop-filter:blur(14px);
+    background:rgba(255,255,255,.45);
+    box-shadow:0 4px 30px var(--glow);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;flex-wrap:wrap;gap:10px;
+  }
+  nav .brand{font-weight:700;font-size:1.25rem;background:linear-gradient(90deg,var(--rose),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:1px}
+  nav ul{list-style:none;display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem}
+  nav a{color:var(--ink);text-decoration:none;position:relative;padding:4px 2px;transition:.3s}
+  nav a:hover{color:var(--rose)}
+  nav a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:2px;background:linear-gradient(90deg,var(--rose),var(--purple));transition:.3s}
+  nav a:hover::after{width:100%}
+
+  /* 英雄区 */
+  .hero{position:relative;z-index:1;text-align:center;padding:14vh 6vw 10vh}
+  .hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.2;background:linear-gradient(120deg,var(--rose),var(--purple),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;background-size:200% auto}
+  @keyframes shine{to{background-position:200% center}}
+  .hero p{margin:22px auto;max-width:640px;font-size:1.05rem;opacity:.85}
+  .btn{
+    display:inline-block;margin-top:10px;padding:15px 42px;border-radius:50px;
+    background:linear-gradient(120deg,var(--rose),var(--purple));
+    color:#fff;font-weight:600;letter-spacing:1px;text-decoration:none;
+    box-shadow:0 10px 30px var(--glow);transition:.35s;animation:pulse 3s ease-in-out infinite
+  }
+  .btn:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 16px 40px var(--glow)}
+  @keyframes pulse{0%,100%{box-shadow:0 10px 30px var(--glow)}50%{box-shadow:0 10px 46px rgba(167,139,250,.5)}}
+
+  /* 分区 */
+  section{position:relative;z-index:1;padding:8vh 6vw}
+  .sec-title{font-size:clamp(1.6rem,4vw,2.4rem);text-align:center;margin-bottom:6vh;background:linear-gradient(90deg,var(--rose),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lib{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:36px 4vw;align-items:start;
+  }
+  .item{
+    padding:28px 26px;border-radius:24px;
+    background:rgba(255,255,255,.35);
+    backdrop-filter:blur(10px);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 8px 30px rgba(255,150,200,.18);
+    transition:.4s;position:relative;overflow:hidden
+  }
+  .item::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,158,196,.18),rgba(167,139,250,.18));opacity:0;transition:.4s}
+  .item:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 18px 50px rgba(167,139,250,.3)}
+  .item:hover::before{opacity:1}
+  .item h3{font-size:1.25rem;margin-bottom:6px;color:var(--rose);position:relative}
+  .tag{display:inline-block;font-size:.72rem;padding:3px 12px;border-radius:20px;background:linear-gradient(90deg,var(--pink),var(--purple));color:#fff;margin-bottom:12px;position:relative}
+  .item p{font-size:.92rem;line-height:1.7;opacity:.85;position:relative}
+  footer{position:relative;z-index:1;text-align:center;padding:6vh 6vw;font-size:.85rem;opacity:.7}
+  @media(max-width:600px){nav ul{gap:10px;font-size:.8rem}.hero{padding:10vh 5vw}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<nav>
+  <div class="brand">✦ 唯美资源库</div>
+  <ul>
+    <li><a href="#ui">UI 框架</a></li>
+    <li><a href="#icon">图标库</a></li>
+    <li><a href="#font">字体库</a></li>
+    <li><a href="#romantic">浪漫唯美</a></li>
+    <li><a href="#down">下载</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="down">
+  <h1>前端图标 · 字体 · UI 资源库</h1>
+  <p>一处收藏所有浪漫与唯美。精心整理的图标、字体与 UI 框架，独立文件夹分装，随心带走，自由组合你的梦幻界面。</p>
+  <a class="btn" href="HTML前端图标字体资源库.zip">⬇ 下载完整 ZIP 包</a>
+</header>
+
+<section id="ui">
+  <h2 class="sec-title">UI 框架库</h2>
+  <div class="lib">
+    <div class="item"><h3>Bootstrap 5</h3><span class="tag">UI 库</span><p>官方前端框架，提供响应式栅格、丰富组件与工具类。风格简洁通用，适合快速搭建企业级与现代化页面。</p></div>
+    <div class="item"><h3>Bulma</h3><span class="tag">UI 库</span><p>基于 Flexbox 的纯 CSS 框架，无 JS 依赖。风格现代清爽、轻量易用，语法直观，适合文艺清新站点。</p></div>
+    <div class="item"><h3>Element Plus</h3><span class="tag">UI 库</span><p>Vue 3 组件库，风格规整专业，包含表单、表格、弹窗等完整中后台组件，适合管理系统。</p></div>
+    <div class="item"><h3>Foundation</h3><span class="tag">UI 库</span><p>专业级响应式前端框架，风格严谨、可访问性强，提供语义化结构与移动优先能力。</p></div>
+    <div class="item"><h3>Semantic UI</h3><span class="tag">UI 库</span><p>语义化 CSS 框架，类名如自然语言般直观。风格柔和美观，让界面更具人文温度。</p></div>
+    <div class="item"><h3>Tabler Core</h3><span class="tag">UI 库</span><p>基于 Tabler 的 UI 框架，风格简洁专业，偏后台仪表盘与数据界面，线条干净利落。</p></div>
+    <div class="item"><h3>Tailwind CSS</h3><span class="tag">UI 库</span><p>原子化 CSS 框架，无预设风格，自由组合实用类。现代灵活，适合打造独一无二视觉。</p></div>
+  </div>
+</section>
+
+<section id="icon">
+  <h2 class="sec-title">图标库</h2>
+  <div class="lib">
+    <div class="item"><h3>Font Awesome 6</h3><span class="tag">图标库</span><p>最流行的矢量图标库之一，风格统一、涵盖面广，含实心与线框两版，适配各类界面。</p></div>
+    <div class="item"><h3>Bootstrap Icons</h3><span class="tag">图标库</span><p>Bootstrap 官方开源图标集，线性风格，简洁中性，适用于通用界面与按钮装饰。</p></div>
+    <div class="item"><h3>Material Icons</h3><span class="tag">图标库</span><p>Google Material Design 官方图标，风格规范、几何感强，适合严谨现代的产品。</p></div>
+    <div class="item"><h3>Iconify</h3><span class="tag">图标库</span><p>统一图标框架，支持多套图标集调用，风格依子集而定，通用性极强。</p></div>
+    <div class="item"><h3>Heroicons</h3><span class="tag">图标库</span><p>Tailwind 团队出品，风格精致小巧，含 outline 与 solid 两版，偏简洁现代。</p></div>
+    <div class="item"><h3>Remix Icon</h3><span class="tag">图标库</span><p>开源中性风格图标集，线条简洁、覆盖广，适合干净通透的版面。</p></div>
+    <div class="item"><h3>Lucide</h3><span class="tag">图标库</span><p>开源线性图标集，风格极简、统一，适合现代界面与极简主义设计。</p></div>
+    <div class="item"><h3>Tabler Icons</h3><span class="tag">图标库</span><p>开源图标集，线性风格，精致通用，与 Tabler 生态无缝搭配。</p></div>
+  </div>
+</section>
+
+<section id="font">
+  <h2 class="sec-title">字体库</h2>
+  <div class="lib">
+    <div class="item"><h3>Google Fonts Roboto</h3><span class="tag">字体库</span><p>Google 出品无衬线字体，中性现代，适合正文与界面，阅读舒适。</p></div>
+    <div class="item"><h3>Open Sans</h3><span class="tag">字体库</span><p>Google 出品人文无衬线字体，亲和易读，适合长文与温柔风格站点。</p></div>
+  </div>
+</section>
+
+<section id="romantic">
+  <h2 class="sec-title">浪漫唯美专属</h2>
+  <div class="lib">
+    <div class="item"><h3>Iconify 唯美图标</h3><span class="tag">图标库</span><p>从 Iconify 提取的唯美浪漫主题 SVG，含心形、花朵、星月、礼物等，风格温馨浪漫，适合情感向页面与装饰布局。</p></div>
+    <div class="item"><h3>Iconpark 唯美图标</h3><span class="tag">图标库</span><p>唯美浪漫主题 SVG 图标集，包含心形、花朵、星、礼、婚礼等元素，风格温馨浪漫，点缀你的梦幻界面。</p></div>
+    <div class="item"><h3>Lordicon 浪漫图标</h3><span class="tag">图标库</span><p>浪漫主题图标集，包含心形、爱、花、礼、酒杯、丝带等元素，风格温馨浪漫，适合情感向界面与装饰使用。</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>✦ 所有资源以独立文件夹分装，可单独移动使用 · 本页为浪漫唯美风格下载官网 ✦</p>
+</footer>
+</body>
+</html>
